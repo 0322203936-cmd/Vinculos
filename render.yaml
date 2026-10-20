@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: vinculos-masters
+    name: vinculos
     runtime: node
     plan: free
     buildCommand: npm install
