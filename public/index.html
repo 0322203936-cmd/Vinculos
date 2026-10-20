@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistemas</title>
+  <meta name="description" content="Portal central y lanzador rápido para todas mis aplicaciones con logos personalizados." />
+  <meta name="theme-color" content="#F8FAFC" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BARRA SUPERIOR LIMPIA -->
+    <header class="top-header">
+      <div class="header-actions">
+        <label class="tab-behavior-toggle" title="Elegir si al presionar una app se abre en una pestaña nueva o en la misma ventana">
+          <input type="checkbox" id="openNewTabCheckbox" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Abrir en nueva pestaña</span>
+        </label>
+      </div>
+    </header>
+
+    <!-- GRILLA DE APLICACIONES -->
+    <main class="launchpad-main">
+      <div id="appsGrid" class="apps-grid">
+        <!-- Tarjetas de aplicaciones generadas dinámicamente -->
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL PARA CREAR / EDITAR APLICACIÓN -->
+  <div id="appModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+      <div class="modal-header" style="justify-content: flex-end; border-bottom: none; padding-bottom: 0;">
+        <button id="closeModalBtn" class="icon-close-btn" aria-label="Cerrar ventana">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="appForm" class="modal-body">
+        <input type="hidden" id="appIdInput" />
+
+        <!-- PREVISUALIZACIÓN EN TIEMPO REAL -->
+        <div class="live-preview-wrapper">
+          <span class="preview-badge">VISTA PREVIA EN VIVO</span>
+          <div id="livePreviewCard" class="preview-app-card">
+            <div id="previewLogoBox" class="app-logo-container"></div>
+            <div class="preview-card-info">
+              <div class="preview-title-row">
+                <h3 id="previewAppName">Nombre de tu App</h3>
+              </div>
+              <span id="previewAppUrl" class="preview-url">https://tu-app.onrender.com</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DATOS PRINCIPALES -->
+        <div class="form-group">
+          <label for="appNameInput">Nombre de la App <span class="req">*</span></label>
+          <input type="text" id="appNameInput" required maxlength="60" placeholder="Ej. Sistema de Inventario" />
+        </div>
+
+        <div class="form-group">
+          <label for="appUrlInput">Vínculo (URL de destino) <span class="req">*</span></label>
+          <div class="url-input-group">
+            <input type="text" id="appUrlInput" required placeholder="https://mi-aplicacion.onrender.com" />
+          </div>
+          <small class="field-help">Al hacer clic en la tarjeta, te llevará directamente a esta dirección.</small>
+        </div>
+
+        <!-- SELECTOR DE LOGO (4 MODOS) -->
+        <div class="form-group">
+          <label>Elige el Logo de tu Aplicación</label>
+          <div class="logo-mode-tabs" role="tablist">
+            <button type="button" class="logo-tab active" data-mode="favicon">Auto Web</button>
+            <button type="button" class="logo-tab" data-mode="upload">Subir Imagen</button>
+            <button type="button" class="logo-tab" data-mode="url">URL de Imagen</button>
+            <button type="button" class="logo-tab" data-mode="icon">Ícono Pro</button>
+            <button type="button" class="logo-tab" data-mode="monogram">Iniciales</button>
+          </div>
+
+          <!-- Panel 1: Auto Favicon -->
+          <div class="logo-mode-panel" id="panel-favicon">
+            <p class="panel-hint">Detecta automáticamente el icono oficial (Favicon HD) del vínculo que escribiste arriba. Si no tiene, mostrará un monograma elegante.</p>
+          </div>
+
+          <!-- Panel 2: Subir archivo local -->
+          <div class="logo-mode-panel" id="panel-upload" hidden>
+            <label for="logoFileInput" class="upload-dropzone" id="uploadDropzone">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span>Haz clic para elegir un logo de tu PC o pega una imagen (PNG, JPG, SVG, WebP)</span>
+              <input type="file" id="logoFileInput" accept="image/*" hidden />
+            </label>
+          </div>
+
+          <!-- Panel 3: URL directa de imagen -->
+          <div class="logo-mode-panel" id="panel-url" hidden>
+            <input type="url" id="logoCustomUrlInput" placeholder="https://ejemplo.com/mi-logo.png" />
+            <p class="panel-hint">Pega el enlace directo a cualquier imagen o logo alojado en internet.</p>
+          </div>
+
+          <!-- Panel 4: Galería de Íconos -->
+          <div class="logo-mode-panel" id="panel-icon" hidden>
+            <div id="iconGalleryGrid" class="icon-gallery-grid">
+              <!-- Generado por JS -->
+            </div>
+          </div>
+
+          <!-- Panel 5: Iniciales / Monograma -->
+          <div class="logo-mode-panel" id="panel-monogram" hidden>
+            <input type="text" id="logoMonogramInput" maxlength="3" placeholder="Ej. VM" />
+            <p class="panel-hint">Escribe hasta 3 letras o un emoji para usar como insignia.</p>
+          </div>
+        </div>
+
+        <!-- COLOR DE ACENTO Y DESTACADO -->
+        <div class="form-row two-cols align-center">
+          <div class="form-group">
+            <label>Color de Acento del Logo</label>
+            <div id="colorSwatches" class="color-swatches">
+              <!-- Colores generados por JS -->
+              <input type="color" id="customColorPicker" value="#6366F1" title="Elegir color personalizado" />
+            </div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="pin-checkbox-label">
+              <input type="checkbox" id="appPinnedInput" />
+              <span>⭐ Fijar arriba en Favoritos</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelModalBtn" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Vínculo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PARA PERSONALIZAR TÍTULO DEL HUB -->
+  <div id="hubConfigModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-labelledby="hubConfigTitle" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">PERSONALIZAR PORTAL</span>
+          <h2 id="hubConfigTitle">Identidad del Hub</h2>
+        </div>
+        <button id="closeHubConfigBtn" class="icon-close-btn" aria-label="Cerrar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <form id="hubConfigForm" class="modal-body">
+        <div class="form-group">
+          <label for="hubTitleInput">Título principal</label>
+          <input type="text" id="hubTitleInput" required maxlength="50" />
+        </div>
+        <div class="form-group">
+          <label for="hubSubtitleInput">Subtítulo descriptivo</label>
+          <input type="text" id="hubSubtitleInput" maxlength="100" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelHubConfigBtn" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

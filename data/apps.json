@@ -1,0 +1,81 @@
+{
+  "hubConfig": {
+    "title": "Vínculos Masters",
+    "subtitle": "Centro de comando y lanzador directo para todas mis aplicaciones",
+    "openInNewTab": true
+  },
+  "apps": [
+    {
+      "id": "app-1792429448636",
+      "name": "Ordenes Wholesale",
+      "url": "https://ordenes-d80n.onrender.com/",
+      "description": "",
+      "category": "General",
+      "logoType": "monogram",
+      "logoValue": "",
+      "accentColor": "#10B981",
+      "pinned": false,
+      "createdAt": "2026-10-19T17:04:08.636Z"
+    },
+    {
+      "id": "app-1792382479966",
+      "name": "Atajos",
+      "url": "https://atajos-centro-floricultor.onrender.com/",
+      "description": "",
+      "category": "General",
+      "logoType": "monogram",
+      "logoValue": "",
+      "accentColor": "#6366F1",
+      "pinned": false,
+      "createdAt": "2026-10-19T06:11:18.900Z"
+    },
+    {
+      "id": "app-1792382438989",
+      "name": "App Choferes",
+      "url": "https://inventario-app-e3tj.onrender.com",
+      "description": "",
+      "category": "General",
+      "logoType": "monogram",
+      "logoValue": "",
+      "accentColor": "#EC4899",
+      "pinned": false,
+      "createdAt": "2026-10-19T06:12:16.666Z"
+    },
+    {
+      "id": "app-1792382402994",
+      "name": "Walmex",
+      "url": "https://walmex-rw5k.onrender.com/",
+      "description": "",
+      "category": "General",
+      "logoType": "monogram",
+      "logoValue": "",
+      "accentColor": "#8B5CF6",
+      "pinned": false,
+      "createdAt": "2026-10-19T06:11:27.556Z"
+    },
+    {
+      "id": "app-1792381817082",
+      "name": "Facturación Clientes",
+      "url": "https://pacifica-farms-portal.pacifica-clients.workers.dev/",
+      "description": "",
+      "category": "General",
+      "logoType": "monogram",
+      "logoValue": "",
+      "accentColor": "#925f07",
+      "pinned": false,
+      "createdAt": "2026-10-19T06:11:32.126Z"
+    },
+    {
+      "id": "app-1792381415354",
+      "name": "Weeckly",
+      "url": "https://weeckly.portal.cfbc.co/",
+      "description": "",
+      "category": "General",
+      "logoType": "monogram",
+      "logoValue": "",
+      "accentColor": "#EF4444",
+      "pinned": false,
+      "createdAt": "2026-10-19T06:11:37.065Z"
+    }
+  ]
+}
