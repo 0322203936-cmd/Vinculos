@@ -20,32 +20,6 @@ const BUILTIN_ICONS = {
   folder: `<svg class="app-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>`
 };
 
-const LAUNCHPAD_ICONS = {
-  calendar: `<svg class="app-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01"/></svg>`,
-  clipboard: `<svg class="app-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4.5h6a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2ZM8 12l2 2 5-5M8 18h8"/></svg>`,
-  list: `<svg class="app-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>`,
-  package: `<svg class="app-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5"/></svg>`,
-  tag: `<svg class="app-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>`,
-  cart: `<svg class="app-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.5 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg>`,
-  grid: `<svg class="app-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
-  file: `<svg class="app-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h1"/></svg>`
-};
-
-function getLaunchpadIcon(name = '') {
-  const normalized = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  if (normalized.includes('weekly') || normalized.includes('weeckly') || normalized.includes('reunion')) return 'calendar';
-  if (normalized.includes('programad')) return 'list';
-  if (normalized.includes('mya')) return 'clipboard';
-  if (normalized.includes('maureen')) return 'package';
-  if (normalized.includes('wholesale')) return 'tag';
-  if (normalized.includes('atajo')) return 'cart';
-  if (normalized.includes('chofer')) return 'grid';
-  if (normalized.includes('factur')) return 'file';
-  if (normalized.includes('valle')) return 'chart';
-  if (normalized.includes('walmex')) return 'grid';
-  return '';
-}
-
 const PRESET_COLORS = [
   '#6366F1', // Indigo
   '#10B981', // Emerald
@@ -198,14 +172,6 @@ function buildLogoMarkup(appItem) {
   }
 
   if (appItem.logoType === 'monogram') {
-    const launchpadIcon = !appItem.logoValue ? LAUNCHPAD_ICONS[getLaunchpadIcon(appItem.name)] : '';
-    if (launchpadIcon) {
-      return {
-        containerStyle: `background: ${accent}; border-color: ${accent}; color: #ffffff;`,
-        fullBleed: false,
-        html: launchpadIcon
-      };
-    }
     const text = escapeHtml((appItem.logoValue || initials).slice(0, 3));
     return {
       containerStyle: `background: ${accent}; border-color: ${accent};`,
