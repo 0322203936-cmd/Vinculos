@@ -15,6 +15,17 @@
   <div class="app-shell">
     <!-- BARRA SUPERIOR LIMPIA -->
     <header class="top-header">
+      <a class="brand-lockup" href="/" aria-label="Vínculos, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="2" />
+            <rect x="14" y="3" width="7" height="7" rx="2" />
+            <rect x="3" y="14" width="7" height="7" rx="2" />
+            <rect x="14" y="14" width="7" height="7" rx="2" />
+          </svg>
+        </span>
+        <span class="brand-name">Vínculos</span>
+      </a>
       <div class="header-actions">
         <label class="tab-behavior-toggle" title="Elegir si al presionar una app se abre en una pestaña nueva o en la misma ventana">
           <input type="checkbox" id="openNewTabCheckbox" checked />
@@ -26,6 +37,11 @@
 
     <!-- GRILLA DE APLICACIONES -->
     <main class="launchpad-main">
+      <div class="launchpad-heading">
+        <span class="section-eyebrow">ESPACIO DE TRABAJO</span>
+        <h1>Tus aplicaciones</h1>
+        <p>Acceso rápido a todos tus sistemas.</p>
+      </div>
       <div id="appsGrid" class="apps-grid">
         <!-- Tarjetas de aplicaciones generadas dinámicamente -->
       </div>
